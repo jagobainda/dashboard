@@ -13,11 +13,11 @@ interface Props {
 const { byService, slots, order } = Astro.props;
 
 const services = order
-    .filter(id => byService[id])
+    .filter(id => Object.hasOwn(byService, id))
     .map(id => ({
         id,
         label: serviceLabel(id),
-        color: seriesColor(slots.get(id) ?? 8),
+        color: seriesColor(slots.get(id)!),
         stats: byService[id]!,
     }));
 ---

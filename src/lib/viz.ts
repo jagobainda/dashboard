@@ -1,29 +1,40 @@
-const SERVICE_SLOTS: Record<string, number> = {
-    "jagoba-dev": 1,
-    "lostielauncher-web": 2,
-    "dotnet-mappers": 3,
-    sharkord: 4,
-};
+const SERVICE_SLOTS = new Map([
+    ["jagoba-dev", 1],
+    ["lostielauncher-web", 2],
+    ["dotnet-mappers", 3],
+    ["sharkord", 4],
+    ["cs-stats-extension", 5],
+    ["dashboard", 6],
+    ["git-wrapped", 7],
+    ["skinholder", 8],
+]);
 
-const MAX_SLOTS = 8;
+const MAX_SLOTS = 12;
 
-export function serviceSlots(services: string[]): Map<string, number> {
+export function serviceSlots(
+    services: Record<string, { first_visit_at: string }>,
+    additionalServices: string[] = [],
+): Map<string, number> {
+    const firstVisits = new Map<string, number>(additionalServices.map(service => [service, Infinity]));
+    for (const [service, { first_visit_at }] of Object.entries(services)) {
+        const time = Date.parse(first_visit_at);
+        firstVisits.set(service, Number.isNaN(time) ? Infinity : time);
+    }
+
     const slots = new Map<string, number>();
-    const used = new Set<number>();
-    for (const service of services) {
-        const slot = SERVICE_SLOTS[service];
-        if (slot !== undefined) {
+    for (const [service, slot] of SERVICE_SLOTS) {
+        if (firstVisits.has(service)) {
             slots.set(service, slot);
-            used.add(slot);
         }
     }
-    let next = 1;
-    for (const service of [...services].sort()) {
-        if (slots.has(service)) continue;
-        while (used.has(next) && next <= MAX_SLOTS) next++;
-        slots.set(service, Math.min(next, MAX_SLOTS));
-        used.add(next);
-    }
+    const reserved = new Set(SERVICE_SLOTS.values());
+    const available = Array.from({ length: MAX_SLOTS }, (_, index) => index + 1).filter(slot => !reserved.has(slot));
+    [...firstVisits]
+        .filter(([service]) => !slots.has(service))
+        .sort(([a, first], [b, second]) => first - second || a.localeCompare(b))
+        .forEach(([service], index) => {
+            slots.set(service, available[index] ?? ((index - available.length) % MAX_SLOTS) + 1);
+        });
     return slots;
 }
 
