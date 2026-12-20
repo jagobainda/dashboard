@@ -179,9 +179,9 @@ const maxIndex = totals.indexOf(Math.max(...totals));
 
 <ul class="mt-3 flex list-none flex-wrap gap-x-5 gap-y-1 p-0 text-sm">
     {series.map(entry => (
-        <li class="flex items-center gap-2">
+        <li class="flex min-w-0 max-w-full items-center gap-2">
             <span class="inline-block h-3 w-3 shrink-0 rounded-xs" style={`background:${entry.color}`} />
-            <span class="font-mono text-xs">{entry.label}</span>
+            <span class="font-mono text-xs wrap-anywhere">{entry.label}</span>
         </li>
     ))}
 </ul>

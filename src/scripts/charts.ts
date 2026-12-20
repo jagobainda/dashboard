@@ -25,7 +25,7 @@ function renderTooltip(payload: TooltipPayload): void {
     const el = ensureTooltip();
     el.replaceChildren();
     const title = document.createElement("div");
-    title.className = "mb-1 font-mono text-xs text-(--text-muted)";
+    title.className = "mb-1 font-mono text-xs wrap-anywhere text-(--text-muted)";
     title.textContent = payload.title;
     el.appendChild(title);
     for (const row of payload.rows) {
@@ -38,10 +38,10 @@ function renderTooltip(payload: TooltipPayload): void {
             line.appendChild(key);
         }
         const value = document.createElement("span");
-        value.className = "font-bold";
+        value.className = "shrink-0 font-bold";
         value.textContent = row.value;
         const label = document.createElement("span");
-        label.className = "text-(--text-muted)";
+        label.className = "wrap-anywhere text-(--text-muted)";
         label.textContent = row.label;
         line.append(value, label);
         el.appendChild(line);

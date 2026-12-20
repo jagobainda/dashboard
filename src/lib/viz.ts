@@ -71,15 +71,20 @@ export function donutArcs(
     rOuter: number,
     rInner: number,
 ): DonutArc[] {
-    const total = segments.reduce((sum, s) => sum + s.value, 0);
+    const visible = segments.filter(segment => segment.value > 0);
+    const total = visible.reduce((sum, s) => sum + s.value, 0);
     if (total <= 0) return [];
-    const gap = 2 / rOuter;
+    const fullCircle = Math.PI * 2;
+    const gap = Math.min(2 / rOuter, fullCircle / (4 * visible.length));
+    const minSweep = gap * 1.5;
+    const proportionalSweep = fullCircle - (gap + minSweep) * visible.length;
     let angle = -Math.PI / 2;
-    return segments.map(segment => {
-        const sweep = (segment.value / total) * Math.PI * 2;
+    return visible.map(segment => {
+        const share = segment.value / total;
+        const sweep = minSweep + share * proportionalSweep;
         const start = angle + gap / 2;
-        const end = angle + Math.max(sweep - gap / 2, gap);
-        angle += sweep;
+        const end = start + sweep;
+        angle += sweep + gap;
         const largeArc = end - start > Math.PI ? 1 : 0;
         const [x0, y0] = polar(cx, cy, rOuter, start);
         const [x1, y1] = polar(cx, cy, rOuter, end);
@@ -88,7 +93,7 @@ export function donutArcs(
         const mid = (start + end) / 2;
         return {
             ...segment,
-            share: segment.value / total,
+            share,
             d: [
                 `M ${x0.toFixed(2)} ${y0.toFixed(2)}`,
                 `A ${rOuter} ${rOuter} 0 ${largeArc} 1 ${x1.toFixed(2)} ${y1.toFixed(2)}`,

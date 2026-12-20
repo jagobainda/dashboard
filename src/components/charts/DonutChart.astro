@@ -49,13 +49,13 @@ const total = segments.reduce((sum, s) => sum + s.value, 0);
         </text>
     </svg>
 
-    <ul class="m-0 flex list-none flex-col gap-2 p-0 text-sm">
+    <ul class="m-0 flex min-w-0 max-w-full list-none flex-col gap-2 p-0 text-sm">
         {arcs.map(arc => (
             <li class="flex items-center gap-2">
                 <span class="inline-block h-3 w-3 shrink-0 rounded-xs" style={`background:${arc.color}`} />
-                <span class="font-mono">{arc.label}</span>
-                <span class="font-bold">{formatNumber(arc.value)}</span>
-                <span class="text-(--text-muted)">({formatShare(arc.share)})</span>
+                <span class="font-mono wrap-anywhere">{arc.label}</span>
+                <span class="shrink-0 font-bold">{formatNumber(arc.value)}</span>
+                <span class="shrink-0 text-(--text-muted)">({formatShare(arc.share)})</span>
             </li>
         ))}
     </ul>

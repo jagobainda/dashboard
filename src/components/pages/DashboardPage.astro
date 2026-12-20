@@ -168,7 +168,7 @@ const dowPoints = stats ? stats.by_day_of_week.map(d => ({ label: dowName(d.dow)
                                 <th>Día</th>
                                 <th>Total</th>
                                 {stackSeries.map(s => (
-                                    <th class="font-mono">{s.label}</th>
+                                    <th class="font-mono whitespace-nowrap">{s.label}</th>
                                 ))}
                             </tr>
                         </thead>
@@ -241,7 +241,7 @@ const dowPoints = stats ? stats.by_day_of_week.map(d => ({ label: dowName(d.dow)
                                     <th>Mes</th>
                                     <th>Total</th>
                                     {stackSeries.map(s => (
-                                        <th class="font-mono">{s.label}</th>
+                                        <th class="font-mono whitespace-nowrap">{s.label}</th>
                                     ))}
                                 </tr>
                             </thead>
@@ -270,7 +270,7 @@ const dowPoints = stats ? stats.by_day_of_week.map(d => ({ label: dowName(d.dow)
                                     <th>Año</th>
                                     <th>Total</th>
                                     {stackSeries.map(s => (
-                                        <th class="font-mono">{s.label}</th>
+                                        <th class="font-mono whitespace-nowrap">{s.label}</th>
                                     ))}
                                 </tr>
                             </thead>
