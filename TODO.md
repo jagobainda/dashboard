@@ -11,8 +11,6 @@ Pending setup tasks. Delete each line once done.
 
 - [ ] Consider adding `@astrojs/check` + `typescript` to run `astro check` in CI
       (the template CI only runs build + format).
-- [ ] When there are enough days of data, review the `labelEvery` density of the
-      "Visitas por día" axis and consider a date-range filter row above the charts.
 
 ## Icons (when you need them)
 

@@ -159,7 +159,8 @@ const dowPoints = stats ? stats.by_day_of_week.map(d => ({ label: dowName(d.dow)
                         columns={dayColumns}
                         series={stackSeries}
                         ariaLabel="Visitas por día y servicio"
-                        labelEvery={Math.max(1, Math.ceil(dayColumns.length / 14))}
+                        labelEvery={12}
+                        scrollable
                     />
                     <table slot="table">
                         <thead>
