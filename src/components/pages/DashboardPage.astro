@@ -158,6 +158,7 @@ const dowPoints = stats ? stats.by_day_of_week.map(d => ({ label: dowName(d.dow)
                     <StackedColumnChart
                         columns={dayColumns}
                         series={stackSeries}
+                        ariaLabel="Visitas por día y servicio"
                         labelEvery={Math.max(1, Math.ceil(dayColumns.length / 14))}
                     />
                     <table slot="table">
@@ -228,7 +229,11 @@ const dowPoints = stats ? stats.by_day_of_week.map(d => ({ label: dowName(d.dow)
 
                 <div class="grid grid-cols-1 gap-5 lg:grid-cols-2">
                     <ChartCard title="Visitas por mes" subtitle="Apilado por servicio">
-                        <StackedColumnChart columns={monthColumns} series={stackSeries} />
+                        <StackedColumnChart
+                            columns={monthColumns}
+                            series={stackSeries}
+                            ariaLabel="Visitas por mes y servicio"
+                        />
                         <table slot="table">
                             <thead>
                                 <tr>
@@ -253,7 +258,11 @@ const dowPoints = stats ? stats.by_day_of_week.map(d => ({ label: dowName(d.dow)
                         </table>
                     </ChartCard>
                     <ChartCard title="Visitas por año" subtitle="Apilado por servicio">
-                        <StackedColumnChart columns={yearColumns} series={stackSeries} />
+                        <StackedColumnChart
+                            columns={yearColumns}
+                            series={stackSeries}
+                            ariaLabel="Visitas por año y servicio"
+                        />
                         <table slot="table">
                             <thead>
                                 <tr>

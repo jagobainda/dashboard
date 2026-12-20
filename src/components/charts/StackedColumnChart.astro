@@ -19,9 +19,10 @@ interface Props {
     series: { label: string; color: string }[];
 
     labelEvery?: number;
+    ariaLabel: string;
 }
 
-const { columns, series, labelEvery = 1 } = Astro.props;
+const { columns, series, ariaLabel, labelEvery = 1 } = Astro.props;
 
 const W = 640;
 const H = 230;
@@ -42,7 +43,7 @@ const labelAllCaps = columns.length <= 14;
 const maxIndex = totals.indexOf(Math.max(...totals));
 ---
 
-<svg viewBox={`0 0 ${W} ${H}`} class="w-full" role="img" aria-label="Visitas por día y servicio">
+<svg viewBox={`0 0 ${W} ${H}`} class="w-full" role="img" aria-label={ariaLabel}>
     {ticks.map(tick => (
         <>
             <line
@@ -61,23 +62,24 @@ const maxIndex = totals.indexOf(Math.max(...totals));
 
     {columns.map((column, i) => {
         const x = M.left + i * slotW + (slotW - barW) / 2;
-        const visible = column.segments.filter(s => s.value > 0);
+        const visible = column.segments.filter(s => s.value > 0).sort((a, b) => a.value - b.value);
         const total = totals[i] ?? 0;
         let acc = 0;
         return (
             <g>
                 {visible.map((segment, j) => {
-                    const yBottom = y(acc) - (j > 0 ? GAP : 0);
+                    const base = y(acc);
                     acc += segment.value;
                     const isTop = j === visible.length - 1;
                     const yTop = y(acc);
-                    return yBottom - yTop > 0.5 ? (
+                    const yBottom = base - (j > 0 ? Math.min(GAP, (base - yTop) / 2) : 0);
+                    return (
                         <path
                             d={stackSegmentPath(x, yTop, barW, yBottom, isTop)}
                             fill={segment.color}
                             class="chart-mark"
                         />
-                    ) : null;
+                    );
                 })}
                 <rect
                     x={M.left + i * slotW}
@@ -93,11 +95,13 @@ const maxIndex = totals.indexOf(Math.max(...totals));
                         title: column.label,
                         rows: [
                             { label: "total", value: formatNumber(total) },
-                            ...column.segments.map(s => ({
-                                label: s.label,
-                                value: formatNumber(s.value),
-                                color: s.color,
-                            })),
+                            ...[...visible]
+                                .sort((a, b) => b.value - a.value)
+                                .map(s => ({
+                                    label: s.label,
+                                    value: formatNumber(s.value),
+                                    color: s.color,
+                                })),
                         ],
                     })}
                 />
