@@ -25,6 +25,10 @@
     --chart-series-6: #eb6834;
     --chart-series-7: #4a3aa7;
     --chart-series-8: #e34948;
+    --chart-series-9: #004752;
+    --chart-series-10: #6b1245;
+    --chart-series-11: #444805;
+    --chart-series-12: #762701;
     --chart-track: #a6a6a6;
     --chart-grid: #9d9d9d;
     --chart-axis: #7a7a7a;
@@ -46,6 +50,10 @@ body.dark {
     --chart-series-6: #d95926;
     --chart-series-7: #9085e9;
     --chart-series-8: #e66767;
+    --chart-series-9: #47dce6;
+    --chart-series-10: #f28cf1;
+    --chart-series-11: #c9da54;
+    --chart-series-12: #75bfff;
     --chart-track: #555;
     --chart-grid: #505050;
     --chart-axis: #6a6a6a;

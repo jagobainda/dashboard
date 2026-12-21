@@ -20,7 +20,7 @@ const { title, subtitle } = Astro.props;
             <summary class="cursor-pointer font-mono text-xs text-(--text-muted) transition-colors duration-300 hover:text-(--text-color)">
                 Ver como tabla
             </summary>
-            <div class="mt-2 overflow-x-auto">
+            <div class="mt-2 overflow-x-auto [scrollbar-color:var(--text-muted)_transparent] [scrollbar-width:thin]">
                 <slot name="table" />
             </div>
         </details>

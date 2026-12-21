@@ -35,17 +35,16 @@ try {
     loadError = true;
 }
 
-const slots = stats ? serviceSlots(Object.keys(stats.by_service)) : new Map<string, number>();
-const colorOf = (service: string): string => seriesColor(slots.get(service) ?? 8);
-
 const serviceOrder = stats ? stats.top_services.map(s => s.service) : [];
+const slots = serviceSlots(stats?.by_service ?? {}, serviceOrder);
+const colorOf = (service: string): string => seriesColor(slots.get(service)!);
 
 const donutSegments = stats
     ? stats.top_services.map(s => ({ label: serviceLabel(s.service), value: s.count, color: colorOf(s.service) }))
     : [];
 
 const stackSeries = [...serviceOrder]
-    .sort((a, b) => (slots.get(a) ?? 9) - (slots.get(b) ?? 9))
+    .sort((a, b) => slots.get(a)! - slots.get(b)!)
     .map(service => ({ id: service, label: serviceLabel(service), color: colorOf(service) }));
 
 const toStackColumns = (rows: { label: string; by_service: Record<string, number> }[]) =>
@@ -159,7 +158,9 @@ const dowPoints = stats ? stats.by_day_of_week.map(d => ({ label: dowName(d.dow)
                     <StackedColumnChart
                         columns={dayColumns}
                         series={stackSeries}
-                        labelEvery={Math.max(1, Math.ceil(dayColumns.length / 14))}
+                        ariaLabel="Visitas por día y servicio"
+                        labelEvery={12}
+                        scrollable
                     />
                     <table slot="table">
                         <thead>
@@ -167,7 +168,7 @@ const dowPoints = stats ? stats.by_day_of_week.map(d => ({ label: dowName(d.dow)
                                 <th>Día</th>
                                 <th>Total</th>
                                 {stackSeries.map(s => (
-                                    <th class="font-mono">{s.label}</th>
+                                    <th class="font-mono whitespace-nowrap">{s.label}</th>
                                 ))}
                             </tr>
                         </thead>
@@ -229,14 +230,18 @@ const dowPoints = stats ? stats.by_day_of_week.map(d => ({ label: dowName(d.dow)
 
                 <div class="grid grid-cols-1 gap-5 lg:grid-cols-2">
                     <ChartCard title="Visitas por mes" subtitle="Apilado por servicio">
-                        <StackedColumnChart columns={monthColumns} series={stackSeries} />
+                        <StackedColumnChart
+                            columns={monthColumns}
+                            series={stackSeries}
+                            ariaLabel="Visitas por mes y servicio"
+                        />
                         <table slot="table">
                             <thead>
                                 <tr>
                                     <th>Mes</th>
                                     <th>Total</th>
                                     {stackSeries.map(s => (
-                                        <th class="font-mono">{s.label}</th>
+                                        <th class="font-mono whitespace-nowrap">{s.label}</th>
                                     ))}
                                 </tr>
                             </thead>
@@ -254,14 +259,18 @@ const dowPoints = stats ? stats.by_day_of_week.map(d => ({ label: dowName(d.dow)
                         </table>
                     </ChartCard>
                     <ChartCard title="Visitas por año" subtitle="Apilado por servicio">
-                        <StackedColumnChart columns={yearColumns} series={stackSeries} />
+                        <StackedColumnChart
+                            columns={yearColumns}
+                            series={stackSeries}
+                            ariaLabel="Visitas por año y servicio"
+                        />
                         <table slot="table">
                             <thead>
                                 <tr>
                                     <th>Año</th>
                                     <th>Total</th>
                                     {stackSeries.map(s => (
-                                        <th class="font-mono">{s.label}</th>
+                                        <th class="font-mono whitespace-nowrap">{s.label}</th>
                                     ))}
                                 </tr>
                             </thead>
