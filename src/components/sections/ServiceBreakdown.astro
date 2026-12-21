@@ -28,7 +28,7 @@ const services = order
     <div
         role="tablist"
         aria-label="Servicios"
-        class="mb-5 flex flex-nowrap gap-1 overflow-x-auto border-b border-(--chart-axis) max-sm:gap-0"
+        class="mb-5 grid grid-cols-[repeat(auto-fill,minmax(min(100%,10rem),1fr))] gap-1 border-b border-(--chart-axis) pb-1 md:grid-cols-[repeat(auto-fill,minmax(12rem,1fr))]"
     >
         {services.map((service, i) => (
             <button
@@ -39,14 +39,14 @@ const services = order
                 aria-controls={`panel-${service.id}`}
                 tabindex={i === 0 ? 0 : -1}
                 title={service.label}
-                class="service-tab flex max-w-full shrink-0 cursor-pointer items-center gap-2 rounded-t-md border-b-2 border-none border-b-transparent bg-transparent px-5 py-3 font-mono text-base whitespace-nowrap text-(--text-color) transition-all duration-300 ease-in-out hover:bg-(--bg-secondary)/30 max-md:px-3 max-md:py-2 max-md:text-sm"
+                class="service-tab flex cursor-pointer items-center gap-2 rounded-t-md border-b-2 border-b-transparent bg-transparent px-5 py-3 text-left font-mono text-base text-(--text-color) transition-all duration-300 ease-in-out hover:bg-(--bg-secondary)/30 max-md:px-3 max-md:py-2 max-md:text-sm"
             >
                 <span
                     class="inline-block h-2.5 w-2.5 shrink-0 rounded-full"
                     style={`background:${service.color}`}
                     aria-hidden="true"
                 />
-                <span class="truncate">{service.label}</span>
+                <span class="wrap-anywhere">{service.label}</span>
             </button>
         ))}
     </div>
@@ -121,8 +121,7 @@ const services = order
                 const panel = document.getElementById(t.getAttribute("aria-controls") ?? "");
                 if (panel) panel.hidden = !selected;
             }
-            tab.focus({ preventScroll: true });
-            tab.scrollIntoView({ block: "nearest", inline: "nearest" });
+            tab.focus();
         };
 
         tabs.forEach((tab, i) => {
