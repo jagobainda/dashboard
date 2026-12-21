@@ -63,7 +63,11 @@ const maxIndex = totals.indexOf(Math.max(...totals));
         </svg>
     )}
     <div
-        class:list={["min-w-0", scrollable && "flex-1 overflow-x-auto"]}
+        class:list={[
+            "min-w-0",
+            scrollable &&
+                "flex-1 overflow-x-auto [scrollbar-color:var(--text-muted)_transparent] [scrollbar-width:thin]",
+        ]}
         data-stack-scroll={scrollable ? "" : undefined}
     >
         <svg
