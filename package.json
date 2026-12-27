@@ -24,6 +24,8 @@
         "prettier-plugin-tailwindcss": "^0.8.1"
     },
     "overrides": {
-        "@iconify/tools": "5.0.12"
+        "@iconify/tools": "5.0.12",
+        "css-what": "^8.1.0",
+        "css-select": "^7.0.0"
     }
 }
